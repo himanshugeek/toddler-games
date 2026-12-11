@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Asha's learning games</title>
-<meta name="claude:search" content="A set of simple learning games for babies and toddlers: tap farm animals to hear their names and sounds, find colours, shapes and letters, learn numbers 1 to 10, count apples and pop floating bubbles. Big bright buttons on a toy-blue board, hand-drawn animals, spoken prompts and cheerful chimes. Similar to a toddler busy board or flashcard app.">
+<meta name="claude:search" content="A set of simple learning games for babies and toddlers: tap farm animals to hear their names and sounds, find colours, shapes and letters, learn numbers 1 to 10, steer a race car through letter and number signs, count apples and pop floating bubbles. Big bright buttons on a toy-blue board, hand-drawn animals, spoken prompts and cheerful chimes. Similar to a toddler busy board or flashcard app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -34,7 +34,7 @@ button:focus-visible{outline:4px solid #ffd23f;outline-offset:3px}
 .seg button{border:0;background:none;color:#fff;width:38px;border-radius:19px;font-size:17px}
 .seg button[aria-pressed=true]{background:#fff;color:#2b7de9}
 .star{width:26px;height:26px}
-nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
 .tab{border:0;border-radius:20px;padding:8px 6px 10px;background:var(--c);color:#1d2340;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:17px;font-weight:600;box-shadow:inset 0 -6px 0 #0003;transition:transform .15s}
 .tab svg{width:44px;height:44px}
 .tab[aria-pressed=true]{transform:translateY(-3px);box-shadow:inset 0 -6px 0 #0003,0 0 0 4px #fff}
@@ -72,6 +72,21 @@ nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 @keyframes rise{to{transform:translate(var(--sw),calc(var(--travel)*-1))}}
 .bb.pop{animation:popx .18s forwards}
 @keyframes popx{to{transform:scale(1.6);opacity:0}}
+.race{--n:3;--lane:1;--off:0px;position:relative;width:100%;height:100%;border-radius:20px;overflow:hidden;container-type:size;cursor:pointer;touch-action:none;background:linear-gradient(#7ccf5a 0 50%,#6cc04c 50%) 0 var(--off)/100% 80px}
+.road{position:absolute;top:0;bottom:0;left:9%;right:9%;background:#4b5160}
+.road::before,.road::after{content:"";position:absolute;top:0;bottom:0;width:max(6px,1.4cqw);background:linear-gradient(#ff3b3b 0 50%,#fff 50%) 0 var(--off)/100% 44px}
+.road::before{left:0}.road::after{right:0}
+.dash{position:absolute;top:0;bottom:0;width:max(4px,.9cqw);transform:translateX(-50%);background:linear-gradient(#fff 0 50%,transparent 50%) 0 var(--off)/100% 72px;opacity:.8}
+.gate{position:absolute;left:0;right:0;top:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));justify-items:center;will-change:transform;pointer-events:none}
+.sign{--sg:min(calc(82cqw / var(--n) * .7),18cqh);width:var(--sg);height:var(--sg);border-radius:calc(var(--sg)*.22);background:#fffaf0;border:calc(var(--sg)*.07) solid #ffd23f;display:grid;place-items:center;font-weight:700;font-size:calc(var(--sg)*.56);line-height:1;box-shadow:0 6px 0 #0005;transition:transform .2s,background .2s}
+.sign.yes{background:#3ecf8e;border-color:#fff;color:#fff!important;transform:scale(1.15)}
+.sign.miss{opacity:.45}
+.sign.hint{border-color:#3ecf8e;transform:scale(1.12)}
+.car{--ch:min(24cqh,calc(82cqw / var(--n) * 1.1));position:absolute;bottom:3cqh;left:calc((var(--lane) + .5) * 100% / var(--n));width:calc(var(--ch)*.6);height:var(--ch);transform:translateX(-50%);transition:left .22s ease-out;pointer-events:none}
+.car svg{width:100%;height:100%;display:block;overflow:visible}
+.car.zoom svg{animation:zoom .5s}
+@keyframes zoom{40%{transform:translateY(-12%) scale(1.06)}}
+.car.bump svg{animation:wig .45s}
 .cf{position:fixed;width:12px;height:16px;border-radius:3px;pointer-events:none;z-index:9;animation:burst .9s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
 @media(max-width:700px){nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tab{gap:0;padding:4px 2px 7px;font-size:14px;border-radius:16px}.tab svg{width:28px;height:28px}.app{gap:10px}.zoo{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}.board{border-width:6px;border-radius:24px}#again{width:44px;height:44px}}
@@ -93,7 +108,7 @@ nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
  .zoo{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
  .an{font-size:16px}
 }
-@media(prefers-reduced-motion:reduce){.tally svg{animation:none}.no,.hop svg,.bb{animation-duration:.01s}.bb{animation:none;bottom:auto;top:var(--y0)}.tab{transition:none}}
+@media(prefers-reduced-motion:reduce){.car{transition:none}.car.zoom svg,.car.bump svg{animation:none}.tally svg{animation:none}.no,.hop svg,.bb{animation-duration:.01s}.bb{animation:none;bottom:auto;top:var(--y0)}.tab{transition:none}}
 </style>
 </head>
 <body>
@@ -132,7 +147,7 @@ const tone=(f,t0,d,type,v,f2)=>{const a=audio();if(!a)return;const o=a.createOsc
 const chime=()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.4,'triangle',.18));
 const pop=()=>tone(500+rnd(400),0,.12,'sine',.25,1500);
 const boop=()=>tone(260,0,.25,'sine',.15,180);
-const say=t=>{if(!st.sound)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.85;u.pitch=1.25;speechSynthesis.speak(u)}catch(e){}};
+const say=(t,queue)=>{if(!st.sound)return;try{if(!queue)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.85;u.pitch=1.25;speechSynthesis.speak(u)}catch(e){}};
 
 /* drawings */
 const eyes=(a,b,y)=>[a,b].map(x=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="6.5" fill="#2b2b2b"/><circle cx="${x+1.6}" cy="${y-2.4}" r="2" fill="#fff"/>`).join('');
@@ -157,6 +172,9 @@ const NUMWORD=['zero','one','two','three','four','five','six','seven','eight','n
 const tallyStar=c=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="${c}" stroke="#0003" stroke-width="1"/></svg>`;
 const WORDS='Apple Ball Cat Dog Egg Fish Goat Hat Igloo Jam Kite Lion Moon Nest Owl Pig Queen Rain Sun Train Umbrella Van Water Xylophone Yo-yo Zebra'.split(' ');
 const LETTERS=WORDS.map((w,i)=>({l:String.fromCharCode(65+i),w}));
+const RACE=[...LETTERS.map(o=>({txt:o.l,kind:'letter',pool:'L',win:`Yes! ${o.l} is for ${o.w}!`})),...TEN.map(n=>({txt:String(n),kind:'number',pool:'N',win:`Yes! ${NUMWORD[n]}!`}))];
+/* top-down race car, nose up */
+const carSvg=`<svg viewBox="0 0 60 100"><ellipse cx="30" cy="95" rx="27" ry="5" fill="#0004"/><rect x="1" y="14" width="11" height="20" rx="4" fill="#1d2340"/><rect x="48" y="14" width="11" height="20" rx="4" fill="#1d2340"/><rect x="1" y="64" width="11" height="22" rx="4" fill="#1d2340"/><rect x="48" y="64" width="11" height="22" rx="4" fill="#1d2340"/><rect x="6" y="3" width="48" height="90" rx="18" fill="#ff3b3b"/><rect x="25" y="3" width="10" height="90" fill="#fff" opacity=".9"/><path d="M13 30q17-10 34 0l-3 15q-14-5-28 0z" fill="#9fd8ff"/><path d="M17 33q6-3 10-3l-2 5q-4 0-7 2z" fill="#fff" opacity=".7"/><rect x="16" y="49" width="28" height="22" rx="6" fill="#d62828"/><path d="M16 75q14 4 28 0l2 9q-16 5-32 0z" fill="#9fd8ff"/><circle cx="15" cy="8" r="4" fill="#ffe680"/><circle cx="45" cy="8" r="4" fill="#ffe680"/></svg>`;
 const HUE=['#ff3b3b','#2f7fff','#2ec26b','#ff8c1a','#9b5de5','#ff70b5'];
 
 /* games */
@@ -176,6 +194,7 @@ const G={
   wait:t=>2600+t*480},
  abc:{label:'ABC',c:'#9b5de5',icon:'<svg viewBox="0 0 48 48"><text x="24" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="Fredoka,sans-serif">ABC</text></svg>',items:LETTERS,
   ask:t=>`Find the letter <b>${t.l}</b>`,speak:t=>`Find the letter ${t.l}`,opt:(o,i)=>`<span class="big" style="color:${HUE[(o.l.charCodeAt(0)+i)%6]}">${o.l}</span>`,name:o=>o.l,win:t=>`Yes! ${t.l} is for ${t.w}!`},
+ race:{label:'Race',c:'#a3e048',icon:'<svg viewBox="0 0 48 48"><path d="M4 32v-6q0-3 3-4l7-8q2-2 5-2h10q3 0 5 3l5 7q7 1 7 6v4z" fill="#ff3b3b"/><path d="M16 15h7v7H10zM26 15h3q2 0 3 2l3 5h-9z" fill="#9fd8ff"/><circle cx="14" cy="33" r="5.5" fill="#1d2340"/><circle cx="36" cy="33" r="5.5" fill="#1d2340"/><circle cx="14" cy="33" r="2.2" fill="#ddd"/><circle cx="36" cy="33" r="2.2" fill="#ddd"/></svg>',explore:true},
  bubbles:{label:'Bubbles',c:'#00bbf9',icon:'<svg viewBox="0 0 48 48"><circle cx="18" cy="28" r="12" fill="#fff9" stroke="#fff" stroke-width="2"/><circle cx="34" cy="14" r="7" fill="#fff9" stroke="#fff" stroke-width="2"/><circle cx="14" cy="24" r="3" fill="#fff"/></svg>',explore:true}
 };
 const iconSvg=g=>g.icon.startsWith('<svg')?g.icon:`<svg viewBox="0 0 120 120">${g.icon}</svg>`;
@@ -214,6 +233,51 @@ function fit(){
 }
 new ResizeObserver(fit).observe(area);
 
+/* race: signs roll down the road, tap a lane to steer the car through the one asked for */
+let raf=0,R=null;
+function race(){
+  show.innerHTML='';area.className='';const n=st.n,lane=Math.floor((n-1)/2);
+  area.innerHTML=`<div class="race" id="race" style="--n:${n};--lane:${lane}" aria-label="Road: tap a lane to steer the car"><div class="road">${Array.from({length:n-1},(_,i)=>`<i class="dash" style="left:${(i+1)*100/n}%"></i>`).join('')}<div class="gate" id="gate"></div><div class="car" id="car">${carSvg}</div></div></div>`;
+  R={n,lane,speed:.15,off:0,y:0,t:null,next:false,done:false,el:$('#race'),gate:$('#gate'),car:$('#car'),last:performance.now()};
+  newTarget(false);spawn(.15);raf=requestAnimationFrame(tick);
+}
+function newTarget(queue){
+  let t;do t=RACE[rnd(RACE.length)];while(t===last);last=t;R.t=t;
+  ask.innerHTML=`Drive to the ${t.kind} <b>${t.txt}</b>`;spoken=`Drive to the ${t.kind} ${t.txt}`;say(spoken,queue);
+}
+function spawn(gap){
+  if(R.next){R.next=false;newTarget(true)}
+  const t=R.t,others=shuffle(RACE.filter(x=>x.pool===t.pool&&x!==t)).slice(0,R.n-1);
+  R.opts=shuffle([t,...others]);R.done=false;
+  R.gate.innerHTML=R.opts.map((o,i)=>`<div class="sign" style="color:${HUE[i]}">${o.txt}</div>`).join('');
+  R.y=-R.gate.offsetHeight-R.el.clientHeight*gap;R.gate.style.transform=`translateY(${R.y}px)`;
+}
+function tick(now){
+  if(!R||!R.el.isConnected)return;
+  const dt=Math.min(.05,(now-R.last)/1000);R.last=now;
+  const H=R.el.clientHeight,gh=R.gate.offsetHeight,carMid=R.car.offsetTop+R.car.offsetHeight/2,v=R.speed*H*dt;
+  R.y+=v;R.off=(R.off+v)%7920;
+  R.el.style.setProperty('--off',R.off+'px');R.gate.style.transform=`translateY(${R.y}px)`;
+  if(!R.done&&R.y+gh/2>=carMid)judge();
+  if(R.y>H)spawn(.06);
+  raf=requestAnimationFrame(tick);
+}
+function judge(){
+  R.done=true;const o=R.opts[R.lane],sign=R.gate.children[R.lane],car=R.car;
+  car.classList.remove('zoom','bump');void car.offsetWidth;
+  if(o===R.t){
+    sign.classList.add('yes');car.classList.add('zoom');chime();say(o.win);confetti(sign);
+    st.stars++;$('#stars').textContent=st.stars;save();R.speed=Math.min(.26,R.speed+.01);R.next=true;
+  }else{
+    sign.classList.add('miss');R.gate.children[R.opts.indexOf(R.t)].classList.add('hint');car.classList.add('bump');boop();
+    say(`That's ${o.txt}. Find ${R.t.txt}!`);
+  }
+}
+function steer(l){
+  if(!R)return;l=Math.max(0,Math.min(R.n-1,l));if(l===R.lane)return;
+  R.lane=l;R.el.style.setProperty('--lane',l);tone(180,0,.18,'sawtooth',.05,320);
+}
+
 function zoo(){
   ask.textContent='Tap an animal!';spoken='Tap an animal!';show.innerHTML='';area.className='';
   area.innerHTML=`<div class="zoo">${ANIMALS.map((a,i)=>`<button class="an" data-a="${i}"><svg viewBox="0 0 120 120">${a.svg}</svg><span>${a.name[0].toUpperCase()+a.name.slice(1)}</span></button>`).join('')}</div>`;
@@ -236,7 +300,7 @@ function blow(x,y){
 }
 
 function render(){
-  clearTimeout(timer);clearInterval(bubT);try{speechSynthesis.cancel()}catch(e){}
+  clearTimeout(timer);clearInterval(bubT);cancelAnimationFrame(raf);R=null;try{speechSynthesis.cancel()}catch(e){}
   const g=G[st.game];
   document.documentElement.style.setProperty('--g',g.c);
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===st.game));
@@ -244,7 +308,7 @@ function render(){
   $('#snd').innerHTML=st.sound?'<span class="lbl">Sound on</span><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16.5 8.5a5 5 0 010 7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>':'<span class="lbl">Sound off</span><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 9l5 6M21 9l-5 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
   $('#stars').textContent=st.stars;
   $('#again').style.visibility=st.game==='bubbles'?'hidden':'visible';
-  if(st.game==='animals')zoo();else if(st.game==='bubbles')bubbles();else round();
+  if(st.game==='animals')zoo();else if(st.game==='bubbles')bubbles();else if(st.game==='race')race();else round();
   save();
 }
 
@@ -264,6 +328,8 @@ area.addEventListener('click',e=>{
   else{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');boop();say(`That's ${g.name(o)}. Try again!`)}
 });
 area.addEventListener('pointerdown',e=>{
+  const rc=e.target.closest('#race');
+  if(rc&&R){const r=rc.querySelector('.road').getBoundingClientRect();steer(Math.floor((e.clientX-r.left)/r.width*R.n));return}
   const b=e.target.closest('.bb');
   if(b){if(b.classList.contains('pop'))return;b.classList.add('pop');pop();pops++;ask.textContent=`Pop! ${pops}`;if(pops<=20)say(String(pops));return}
   const bub=e.target.closest('#bub');
@@ -273,6 +339,8 @@ show.addEventListener('click',e=>{
   const ap=e.target.closest('.ap');if(!ap||ap.classList.contains('on')||!cur)return;
   cur.k++;ap.classList.add('on');ap.querySelector('i').textContent=cur.k;tone(400+cur.k*80,0,.15,'triangle',.15);say(String(cur.k));
 });
+
+document.addEventListener('keydown',e=>{if(!R)return;if(e.key==='ArrowLeft'){steer(R.lane-1);e.preventDefault()}else if(e.key==='ArrowRight'){steer(R.lane+1);e.preventDefault()}});
 
 const start=d=>{Object.assign(st,d||{});if(!G[st.game])st.game='animals';if(![2,3,4].includes(st.n))st.n=3;render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
