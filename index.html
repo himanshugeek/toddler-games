@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Asha's learning games</title>
-<meta name="claude:search" content="A set of simple learning games for babies and toddlers: tap farm animals to hear their names and sounds, find colours, shapes and letters, count apples and pop floating bubbles. Big bright buttons on a toy-blue board, hand-drawn animals, spoken prompts and cheerful chimes. Similar to a toddler busy board or flashcard app.">
+<meta name="claude:search" content="A set of simple learning games for babies and toddlers: tap farm animals to hear their names and sounds, find colours, shapes and letters, learn numbers 1 to 10, count apples and pop floating bubbles. Big bright buttons on a toy-blue board, hand-drawn animals, spoken prompts and cheerful chimes. Similar to a toddler busy board or flashcard app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@ button:focus-visible{outline:4px solid #ffd23f;outline-offset:3px}
 .seg button{border:0;background:none;color:#fff;width:38px;border-radius:19px;font-size:17px}
 .seg button[aria-pressed=true]{background:#fff;color:#2b7de9}
 .star{width:26px;height:26px}
-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 .tab{border:0;border-radius:20px;padding:8px 6px 10px;background:var(--c);color:#1d2340;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:17px;font-weight:600;box-shadow:inset 0 -6px 0 #0003;transition:transform .15s}
 .tab svg{width:44px;height:44px}
 .tab[aria-pressed=true]{transform:translateY(-3px);box-shadow:inset 0 -6px 0 #0003,0 0 0 4px #fff}
@@ -63,6 +63,9 @@ nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .ap svg{width:100%;height:100%}
 .ap i{position:absolute;inset:auto 0 -2px auto;background:#1d2340;color:#fff;font-style:normal;font-weight:700;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:16px}
 .ap:not(.on) i{display:none}
+.tally{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:100%}
+.tally svg{width:clamp(30px,5vw,48px);height:clamp(30px,5vw,48px);animation:pin .35s backwards}
+@keyframes pin{from{transform:scale(0);opacity:0}}
 .bub{width:100%;height:100%;position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(light-dark(#d8f1ff,#173a6c),light-dark(#a6dcff,#0f2a52))}
 .bb{position:absolute;bottom:calc(var(--sz)*-1);width:var(--sz);height:var(--sz);border-radius:50%;border:0;padding:0;background:radial-gradient(circle at 32% 30%,#fff 0 9%,transparent 12%),radial-gradient(circle,hsl(var(--h) 90% 70%/.15) 55%,hsl(var(--h) 90% 60%/.7) 100%);animation:rise var(--d) linear forwards}
 @keyframes rise{to{transform:translate(var(--sw),calc(var(--travel)*-1))}}
@@ -70,9 +73,9 @@ nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 @keyframes popx{to{transform:scale(1.6);opacity:0}}
 .cf{position:fixed;width:12px;height:16px;border-radius:3px;pointer-events:none;z-index:9;animation:burst .9s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
-@media(max-width:700px){nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tab{flex-direction:row;justify-content:center;gap:6px;padding:6px}.tab svg{width:32px;height:32px}.app{gap:10px}.zoo{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}.board{border-width:6px;border-radius:24px}#again{width:44px;height:44px}}
+@media(max-width:700px){nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tab{gap:0;padding:4px 2px 7px;font-size:14px;border-radius:16px}.tab svg{width:28px;height:28px}.app{gap:10px}.zoo{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}.board{border-width:6px;border-radius:24px}#again{width:44px;height:44px}}
 @media(max-width:420px){.tools .lbl{display:none}}
-@media(prefers-reduced-motion:reduce){.no,.hop svg,.bb{animation-duration:.01s}.bb{animation:none;bottom:auto;top:var(--y0)}.tab{transition:none}}
+@media(prefers-reduced-motion:reduce){.tally svg{animation:none}.no,.hop svg,.bb{animation-duration:.01s}.bb{animation:none;bottom:auto;top:var(--y0)}.tab{transition:none}}
 </style>
 </head>
 <body>
@@ -131,6 +134,9 @@ const SHAPES=[['circle','<circle cx="50" cy="50" r="42"/>'],['square','<rect x="
 const shapeSvg=(s,c)=>`<svg viewBox="0 0 100 100"><g fill="${c}" stroke="${c}">${s.d}</g></svg>`;
 const apple=`<svg viewBox="0 0 60 60"><path d="M30 18c-6-5-22-6-22 14 0 14 10 26 22 22 12 4 22-8 22-22 0-20-16-19-22-14z" fill="#ff3b3b"/><path d="M30 18q-1-8 3-14" stroke="#7a4a26" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M33 12q10-8 16-2-8 7-16 2z" fill="#2ec26b"/><ellipse cx="18" cy="30" rx="4" ry="7" fill="#fff" opacity=".45"/></svg>`;
 const NUMS=[1,2,3,4,5,6];
+const TEN=[1,2,3,4,5,6,7,8,9,10];
+const NUMWORD=['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
+const tallyStar=c=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="${c}" stroke="#0003" stroke-width="1"/></svg>`;
 const WORDS='Apple Ball Cat Dog Egg Fish Goat Hat Igloo Jam Kite Lion Moon Nest Owl Pig Queen Rain Sun Train Umbrella Van Water Xylophone Yo-yo Zebra'.split(' ');
 const LETTERS=WORDS.map((w,i)=>({l:String.fromCharCode(65+i),w}));
 const HUE=['#ff3b3b','#2f7fff','#2ec26b','#ff8c1a','#9b5de5','#ff70b5'];
@@ -145,6 +151,11 @@ const G={
  count:{label:'Count',c:'#ff9f1c',icon:'<svg viewBox="0 0 48 48"><text x="24" y="34" text-anchor="middle" font-size="24" font-weight="700" fill="#1d2340" font-family="Fredoka,sans-serif">123</text></svg>',items:NUMS,
   ask:()=>`How many apples?`,speak:()=>`How many apples? Let's count!`,show:t=>Array.from({length:t},(_,i)=>`<button class="ap" aria-label="apple"><i></i>${apple}</button>`).join(''),
   opt:(o,i)=>`<span class="big" style="color:${HUE[i]}">${o}</span>`,name:o=>String(o),win:t=>`Yes! ${t} apple${t>1?'s':''}!`},
+ numbers:{label:'1 to 10',c:'#f15bb5',icon:'<svg viewBox="0 0 48 48"><text x="24" y="35" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" font-family="Fredoka,sans-serif">10</text></svg>',items:TEN,
+  ask:t=>`Find the number <b>${t}</b>`,speak:t=>`Find the number ${t}`,opt:(o,i)=>`<span class="big" style="color:${HUE[i]}">${o}</span>`,name:o=>String(o),
+  win:t=>`Yes! ${NUMWORD[t]}! Let's count. ${TEN.slice(0,t).join(', ')}!`,
+  reward:t=>`<div class="tally">${TEN.slice(0,t).map(i=>tallyStar(HUE[(i-1)%6]).replace('<svg ',`<svg style="animation-delay:${.9+i*.42}s" `)).join('')}</div>`,
+  wait:t=>2600+t*480},
  abc:{label:'ABC',c:'#9b5de5',icon:'<svg viewBox="0 0 48 48"><text x="24" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="Fredoka,sans-serif">ABC</text></svg>',items:LETTERS,
   ask:t=>`Find the letter <b>${t.l}</b>`,speak:t=>`Find the letter ${t.l}`,opt:(o,i)=>`<span class="big" style="color:${HUE[(o.l.charCodeAt(0)+i)%6]}">${o.l}</span>`,name:o=>o.l,win:t=>`Yes! ${t.l} is for ${t.w}!`},
  bubbles:{label:'Bubbles',c:'#00bbf9',icon:'<svg viewBox="0 0 48 48"><circle cx="18" cy="28" r="12" fill="#fff9" stroke="#fff" stroke-width="2"/><circle cx="34" cy="14" r="7" fill="#fff9" stroke="#fff" stroke-width="2"/><circle cx="14" cy="24" r="3" fill="#fff"/></svg>',explore:true}
@@ -219,7 +230,7 @@ area.addEventListener('click',e=>{
   if(a){const an=ANIMALS[a.dataset.a];a.classList.remove('hop');void a.offsetWidth;a.classList.add('hop');tone(440+a.dataset.a*60,0,.15,'triangle',.15);say(`${an.name}! The ${an.name} says ${an.snd}!`);return}
   const c=e.target.closest('.ch');if(!c||!cur||cur.locked)return;
   const g=G[st.game],o=cur.opts[c.dataset.i];
-  if(o===cur.t){cur.locked=true;c.classList.add('yes');chime();say(g.win(cur.t));confetti(c);st.stars++;$('#stars').textContent=st.stars;save();timer=setTimeout(round,1900)}
+  if(o===cur.t){cur.locked=true;c.classList.add('yes');chime();say(g.win(cur.t));confetti(c);if(g.reward)show.innerHTML=g.reward(cur.t);st.stars++;$('#stars').textContent=st.stars;save();timer=setTimeout(round,g.wait?g.wait(cur.t):1900)}
   else{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');boop();say(`That's ${g.name(o)}. Try again!`)}
 });
 area.addEventListener('pointerdown',e=>{
